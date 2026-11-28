@@ -19,6 +19,66 @@ li {display:flex;align-items:center;gap:7px;border:1px solid #303137;border-radi
 li span {width:12px;height:12px;border:1px solid #ffffff38;border-radius:50%}
 footer {padding-bottom:42px;color:#c5c0b8}
 @media(max-width:680px) {.grid {grid-template-columns:1fr}}
+footer { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:1.5rem; }
+footer .treeNote { position:relative; margin-left:auto; color:#efdbb4; text-align:right; font-family:"Kaiti SC", STKaiti, KaiTi, "Songti SC", serif; }
+.treeNote summary {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  min-height: 36px;
+  list-style: none;
+  cursor: pointer;
+  pointer-events: auto;
+  font-size: .84rem;
+  letter-spacing: .08em;
+}
+.treeNote summary::-webkit-details-marker { display: none; }
+.treeNote summary:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+.treeNote summary:hover { text-decoration: underline; text-underline-offset: .25em; }
+.treeNote .noteCross, .treeNote details[open] .noteOpen { display: none; }
+.treeNote details[open] .noteCross { display: inline; }
+.treeNote details[open] summary {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  font: 1.1rem/1 Georgia, serif;
+}
+.noteSrOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.noteWords {
+  width: 15.75rem;
+  max-width: 100%;
+  padding: .3rem 0 .1rem;
+  text-align: start;
+}
+.noteWords p { margin: 0; color: inherit; }
+.noteWords .noteEnglish {
+  padding-right: 1.85rem;
+  font: italic .875rem/1.25 Baskerville, "Palatino Linotype", Georgia, serif;
+  letter-spacing: .035em;
+  text-wrap: balance;
+}
+.noteWords .noteFrom {
+  margin-top: .3rem;
+  font-size: .8125rem;
+  line-height: 1.45;
+}
+.noteFrom span { display: inline-block; }
+.noteFrom .noteNames { white-space: nowrap; }
+.noteNames i {
+  font: italic 1.36rem/1.1 Baskerville, "Palatino Linotype", Georgia, serif;
+  letter-spacing: .035em;
+}
+.noteWords .noteWish {
+  margin-top: .42rem;
+  font-size: .8125rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.noteWish span { display: block; }
+.noteMotes { position: absolute; right: 1.4rem; bottom: .65rem; pointer-events: none; }
+.noteMotes i { position: absolute; background: currentColor; border-radius: 50%; box-shadow: 0 0 4px currentColor; }
+
+@media (max-width:680px) { footer { align-items:flex-start; } }
 </style>
 <main>
 <header><h1>冬夜来信</h1><p>把照片、祝福和一片星光挂上圣诞树，做成一份可以离线打开的礼物。</p><nav aria-label="展示导航"><a class="primary" href="./">打开制作页</a><a href="#scenes">树景与星场</a><a href="#features">功能</a><a href="#colors">配色</a></nav></header>
@@ -26,4 +86,40 @@ footer {padding-bottom:42px;color:#c5c0b8}
 <section id="scenes"><h2>树景与星场</h2><div class="grid"><figure><a href="showcase/forest-aurora.webp" aria-label="查看大图：冬青原色 × 北境极光"><img src="showcase/forest-aurora.webp" alt="冬青原色 × 北境极光" width="1800" height="1109" loading="lazy"></a><figcaption><h3>冬青原色 × 北境极光</h3><p>常绿枝叶配红金缎带，缎带上挂着照片和祝福吊签。</p></figcaption></figure><figure><a href="showcase/lilac-ink.webp" aria-label="查看大图：雾紫 × 墨黑星夜"><img src="showcase/lilac-ink.webp" alt="雾紫 × 墨黑星夜" width="1800" height="972" loading="lazy"></a><figcaption><h3>雾紫 × 墨黑星夜</h3><p>淡紫粒子与缎带在深色夜空中发亮，烟花在远处绽放。</p></figcaption></figure><figure><a href="showcase/forest-dusk.webp" aria-label="查看大图：冬青原色 × 暮色晚霞"><img src="showcase/forest-dusk.webp" alt="冬青原色 × 暮色晚霞" width="1800" height="1029" loading="lazy"></a><figcaption><h3>冬青原色 × 暮色晚霞</h3><p>粉紫晚霞衬着冬青枝叶，可以和树色自由搭配。</p></figcaption></figure><figure><a href="showcase/champagne.webp" aria-label="查看大图：香槟金 × 原版夜色"><img src="showcase/champagne.webp" alt="香槟金 × 原版夜色" width="1800" height="949" loading="lazy"></a><figcaption><h3>香槟金 × 原版夜色</h3><p>暖金粒子、珍珠色缎带和远景烟花组成一片暖色雪夜。</p></figcaption></figure><figure><a href="showcase/starfield.webp" aria-label="查看大图：展开后的星场"><img src="showcase/starfield.webp" alt="展开后的星场" width="1800" height="953" loading="lazy"></a><figcaption><h3>展开后的星场</h3><p>树散开后，照片悬在星场里，仍然可以点开翻看。</p></figcaption></figure></div></section>
 <section id="features"><h2>功能展示</h2><div class="grid"><figure><a href="showcase/editor.webp" aria-label="查看大图：定制与预览"><img src="showcase/editor.webp" alt="定制与预览" width="1300" height="1016" loading="lazy"></a><figcaption><h3>定制与预览</h3><p>先选树色和夜空，再填写收件人、吊签和树下寄语。可以上传或粘贴照片，也能使用三张示例画片。</p></figcaption></figure><figure><a href="showcase/photo.webp" aria-label="查看大图：翻看照片"><img src="showcase/photo.webp" alt="翻看照片" width="1300" height="940" loading="lazy"></a><figcaption><h3>翻看照片</h3><p>点击挂在枝头或散在星场里的照片展开大图，也可以从菜单查看照片。</p></figcaption></figure><figure><a href="showcase/export.webp" aria-label="查看大图：分享离线礼物"><img src="showcase/export.webp" alt="分享离线礼物" width="1300" height="940" loading="lazy"></a><figcaption><h3>分享离线礼物</h3><p>确认预览后，点「分享礼物」下载只读 HTML。照片随文件保存，收件人可以离线打开。</p></figcaption></figure></div><p class="notes">拖动环视，用滚轮或双指缩放。点树可以激起雪浪。开启手势后，张手展开星场，握拳聚成树，捏合随机看一张照片，松手收回。</p></section>
 <section id="colors"><h2>配色展示</h2><div class="swatches"><div><h3>树色</h3><ul><li><span style="background:#e3bf77" aria-hidden="true"></span>香槟金</li><li><span style="background:#b8d5e4" aria-hidden="true"></span>月光银</li><li><span style="background:#487257" aria-hidden="true"></span>冬青原色</li><li><span style="background:#df9eb4" aria-hidden="true"></span>玫瑰粉</li><li><span style="background:#b3a0d8" aria-hidden="true"></span>雾紫</li></ul></div><div><h3>夜空</h3><ul><li><span style="background:#34343f" aria-hidden="true"></span>原版夜色</li><li><span style="background:#161a22" aria-hidden="true"></span>墨黑星夜</li><li><span style="background:#326750" aria-hidden="true"></span>北境极光</li><li><span style="background:#65455d" aria-hidden="true"></span>暮色晚霞</li></ul></div></div><figure><a href="showcase/rose.webp" aria-label="查看大图：玫瑰粉 × 北境极光"><img src="showcase/rose.webp" alt="玫瑰粉 × 北境极光" width="1300" height="940" loading="lazy"></a><figcaption><h3>玫瑰粉 × 北境极光</h3><p>玫瑰粉缎带和粒子搭配青绿极光。</p></figcaption></figure></section>
-</main><footer><a href="NOTICE.txt">使用说明</a> · <a href="https://github.com/cookie250709/winter-letter">GitHub 仓库</a></footer>
+</main><footer><div><a href="NOTICE.txt">使用说明</a> · <a href="https://github.com/cookie250709/winter-letter">GitHub 仓库</a></div>
+<aside class="treeNote" aria-label="冬夜题记">
+  <details id="treeNote" open>
+    <summary><span class="noteOpen">使用说明</span><span class="noteCross"><span aria-hidden="true">×</span><span class="noteSrOnly">收起使用说明</span></span></summary>
+    <div class="noteWords">
+      <p class="noteEnglish" lang="en">The first Christmas tree</p>
+      <p class="noteFrom"><span class="noteLead">第一棵圣诞树，</span><span class="noteNames">由 <i lang="en">ZBW</i> 送给 <i lang="en">ZJ</i>。</span></p>
+      <p class="noteWish"><span>愿你也把这份祝福送给心里惦念的人，</span><span>送给此刻陪在身边的人。</span></p>
+    </div>
+  </details>
+  <div id="noteMotes" class="noteMotes" aria-hidden="true"></div>
+</aside>
+</footer>
+<script>
+const treeNote = document.getElementById('treeNote');
+treeNote.querySelector('summary').addEventListener('click', () => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
+  const opening = !treeNote.open;
+  const motes = document.getElementById('noteMotes');
+  motes.replaceChildren();
+  const reach = Math.min(175, innerWidth * .34);
+  for (let i = 0; i < 18; i++) {
+    const mote = document.createElement('i');
+    const size = 1 + Math.random() * 2;
+    mote.style.width = mote.style.height = size + 'px';
+    motes.append(mote);
+    const x = -(8 + Math.random() * reach);
+    const y = -(5 + Math.random() * 62);
+    const flight = mote.animate([
+      { transform: 'translate(0, 0) scale(.35)', opacity: 0 },
+      { transform: 'translate(' + x * .3 + 'px,' + y * .58 + 'px)', opacity: .95, offset: .42 },
+      { transform: 'translate(' + x + 'px,' + y + 'px) scale(.55)', opacity: 0 }
+    ], { duration: 420 + Math.random() * 240, delay: i * 5, direction: opening ? 'normal' : 'reverse', fill: 'both' });
+    flight.onfinish = () => mote.remove();
+  }
+});
+</script>
