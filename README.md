@@ -2,6 +2,8 @@
 
 把照片、祝福和一片星光挂上圣诞树，做成一份可以离线打开的礼物。
 
+第一棵圣诞树由 ZBW 为 ZJ 而做。愿你也把这份祝福送给心里惦念的人，送给此刻陪在身边的人。
+
 [打开在线制作页](https://cookie250709.github.io/winter-letter/) · [浏览完整展示](https://cookie250709.github.io/winter-letter/showcase.html)
 
 ## 开场
